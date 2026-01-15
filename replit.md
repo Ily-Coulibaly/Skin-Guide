@@ -6,11 +6,23 @@ The Skin Intelligence System is an adaptive, education-first digital skincare gu
 
 ## Design System
 
-### REFY-Inspired Minimal Luxury Aesthetic
+### Rhode + REFY Blended Aesthetic
+Combines REFY's architectural minimalism with Rhode's warm approachability.
+
+**From REFY (Structure)**:
+- Uppercase letter-spaced headings (tracking-[0.2em])
+- Clean architectural lines and generous whitespace
+- Minimal borders with underline-style navigation
+- Black CTAs with .btn-minimal class, rounded-none
+
+**From Rhode (Warmth)**:
+- Warm cream tones (#F5F5F0) for approachable feel
+- Personal founder letter with conversational tone
+- Soft transitions and relaxed pacing
+- Educational focus over promotional pressure
+
 - **Color Palette**: Pure black (#000), white, warm cream (#F5F5F0)
-- **Typography**: Inter font, uppercase letter-spaced headings (tracking-[0.2em])
-- **Layout**: Generous whitespace, minimal borders, clean underline-style tabs
-- **Buttons**: Black CTAs with .btn-minimal class, rounded-none
+- **Typography**: Inter font family throughout
 - **Dark Mode**: Full support with matching contrast ratios
 
 ### Key CSS Classes

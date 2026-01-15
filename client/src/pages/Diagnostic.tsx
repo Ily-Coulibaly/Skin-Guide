@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -10,6 +10,12 @@ export default function Diagnostic() {
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [showResults, setShowResults] = useState(false);
+
+  useEffect(() => {
+    if (showResults) {
+      localStorage.setItem("kyn_diagnostic_complete", "true");
+    }
+  }, [showResults]);
 
   const currentQuestion = diagnosticQuestions[currentStep];
   const progress = ((currentStep + 1) / diagnosticQuestions.length) * 100;
@@ -141,21 +147,31 @@ export default function Diagnostic() {
               )}
             </div>
 
-            <div className="border-t border-border pt-12 space-y-4">
+            <div className="border-t border-border pt-12 space-y-6">
+              <Link href="/">
+                <Button 
+                  className="w-full btn-minimal rounded-none py-6" 
+                  data-testid="button-continue-journey"
+                >
+                  Continue to Your Playbook
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+
               <div className="grid sm:grid-cols-2 gap-4">
-                <Link href="/routine">
+                <Link href="/how-skin-works">
                   <Button 
-                    className="w-full btn-minimal rounded-none py-6" 
-                    data-testid="button-build-routine"
+                    variant="outline"
+                    className="w-full btn-minimal rounded-none py-5" 
+                    data-testid="button-chapter-1"
                   >
-                    Build Your Routine
-                    <ArrowRight className="w-4 h-4 ml-2" />
+                    Start Chapter 1
                   </Button>
                 </Link>
                 <Link href="/barrier">
                   <Button 
                     variant="outline" 
-                    className="w-full btn-minimal rounded-none py-6" 
+                    className="w-full btn-minimal rounded-none py-5" 
                     data-testid="button-learn-barrier"
                   >
                     Learn About Barrier

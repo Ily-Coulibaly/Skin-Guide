@@ -1,234 +1,173 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Layers, AlertTriangle, Droplets, Wind, Flame } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { skinLayerInfo } from "@/lib/skinData";
-
-const effectScenarios = [
-  {
-    id: "overCleanse",
-    label: "Over-Cleansing",
-    icon: Wind,
-    description: "What happens when you strip your skin",
-    color: "text-orange-500",
-  },
-  {
-    id: "underMoisturize",
-    label: "Under-Moisturizing",
-    icon: Droplets,
-    description: "The effects of inadequate hydration",
-    color: "text-blue-500",
-  },
-  {
-    id: "barrierDisrupt",
-    label: "Barrier Disruption",
-    icon: Flame,
-    description: "When your protective layer is compromised",
-    color: "text-red-500",
-  },
-];
-
-const layerColors = {
-  epidermis: "from-amber-100 to-amber-200 dark:from-amber-900/30 dark:to-amber-800/30",
-  dermis: "from-rose-100 to-rose-200 dark:from-rose-900/30 dark:to-rose-800/30",
-  hypodermis: "from-yellow-100 to-yellow-200 dark:from-yellow-900/30 dark:to-yellow-800/30",
-};
 
 export default function HowSkinWorks() {
   const [selectedLayer, setSelectedLayer] = useState<string | null>(null);
-  const [selectedEffect, setSelectedEffect] = useState<string | null>(null);
-
-  const selectedLayerInfo = skinLayerInfo.find((l) => l.id === selectedLayer);
 
   return (
-    <div className="min-h-screen bg-background py-12">
-      <div className="max-w-4xl mx-auto px-6">
-        <div className="mb-8">
+    <div className="min-h-screen bg-background">
+      <div className="max-w-3xl mx-auto px-6 py-16">
+        <div className="mb-12">
           <Link href="/">
-            <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground" data-testid="button-back-home">
+            <button className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2" data-testid="button-back-home">
               <ArrowLeft className="w-4 h-4" />
-              Back to Home
-            </Button>
+              <span className="uppercase tracking-[0.1em]">Back</span>
+            </button>
           </Link>
         </div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="space-y-8"
+          className="space-y-20"
         >
-          <div className="text-center space-y-4">
-            <div className="inline-flex p-4 rounded-full bg-sky-100 dark:bg-sky-950/30">
-              <Layers className="w-8 h-8 text-sky-600 dark:text-sky-400" />
-            </div>
-            <h1 className="text-3xl md:text-4xl font-serif font-bold text-foreground">
-              How Your Skin Works
+          <div className="text-center space-y-6">
+            <p className="uppercase tracking-[0.2em] text-xs text-muted-foreground">
+              Module A
+            </p>
+            <h1 className="text-3xl md:text-4xl font-light tracking-tight">
+              HOW YOUR SKIN WORKS
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Your skin is a dynamic, adaptive organ. Understanding its layers and functions 
-              helps you make better decisions about how to care for it.
+            <p className="text-muted-foreground font-light max-w-lg mx-auto">
+              Your skin is a dynamic, adaptive organ. Understanding its layers 
+              and functions helps you make better decisions about how to care for it.
             </p>
           </div>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-lg">Interactive Skin Layers</CardTitle>
-              <p className="text-sm text-muted-foreground">
-                Tap on each layer to learn more about its structure and function
-              </p>
-            </CardHeader>
-            <CardContent>
-              <div className="relative w-full max-w-md mx-auto">
-                {skinLayerInfo.map((layer, index) => (
-                  <motion.button
-                    key={layer.id}
+          <div className="space-y-8">
+            <p className="uppercase tracking-[0.15em] text-xs text-muted-foreground text-center">
+              The Three Layers
+            </p>
+
+            <div className="relative border border-border overflow-hidden">
+              {skinLayerInfo.map((layer, index) => (
+                <div key={layer.id}>
+                  <button
                     onClick={() => setSelectedLayer(selectedLayer === layer.id ? null : layer.id)}
-                    className={`w-full relative overflow-hidden transition-all ${
-                      selectedLayer === layer.id
-                        ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
-                        : ""
+                    className={`w-full text-left p-6 transition-colors border-b border-border last:border-b-0 ${
+                      selectedLayer === layer.id ? "bg-muted/30" : "hover:bg-muted/20"
                     }`}
                     style={{
-                      height: index === 0 ? "60px" : index === 1 ? "100px" : "80px",
-                      borderRadius:
-                        index === 0
-                          ? "16px 16px 0 0"
-                          : index === 2
-                          ? "0 0 16px 16px"
-                          : "0",
+                      minHeight: index === 0 ? "80px" : index === 1 ? "120px" : "100px",
                     }}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
                     data-testid={`layer-${layer.id}`}
                   >
-                    <div
-                      className={`absolute inset-0 bg-gradient-to-b ${layerColors[layer.id as keyof typeof layerColors]}`}
-                    />
-                    <div className="relative z-10 h-full flex items-center justify-between px-6">
-                      <span className="font-medium text-foreground">{layer.name}</span>
-                      <ArrowRight className={`w-4 h-4 text-muted-foreground transition-transform ${selectedLayer === layer.id ? "rotate-90" : ""}`} />
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="uppercase tracking-wide text-sm">{layer.name}</p>
+                        <p className="text-xs text-muted-foreground mt-1 font-light line-clamp-1">{layer.description.split('.')[0]}</p>
+                      </div>
+                      {selectedLayer === layer.id ? (
+                        <ChevronUp className="w-4 h-4 text-muted-foreground" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4 text-muted-foreground" />
+                      )}
                     </div>
-                    {index < 2 && (
-                      <div className="absolute bottom-0 left-0 right-0 h-px bg-border/50" />
-                    )}
-                  </motion.button>
-                ))}
-              </div>
+                  </button>
 
-              <AnimatePresence>
-                {selectedLayerInfo && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="mt-6 overflow-hidden"
-                  >
-                    <Card className="bg-muted/30">
-                      <CardContent className="pt-6 space-y-4">
-                        <h3 className="font-semibold text-lg">{selectedLayerInfo.name}</h3>
-                        <p className="text-muted-foreground leading-relaxed">
-                          {selectedLayerInfo.description}
-                        </p>
-                        <div>
-                          <h4 className="text-sm font-medium mb-2">Key Functions:</h4>
-                          <div className="flex flex-wrap gap-2">
-                            {selectedLayerInfo.functions.map((func) => (
-                              <Badge key={func} variant="secondary">
-                                {func}
-                              </Badge>
-                            ))}
+                  <AnimatePresence>
+                    {selectedLayer === layer.id && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-6 pb-6 space-y-6 bg-muted/10">
+                          <div className="pt-4">
+                            <p className="text-xs uppercase tracking-wide text-muted-foreground mb-3">Description</p>
+                            <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                              {layer.description}
+                            </p>
+                          </div>
+
+                          <div>
+                            <p className="text-xs uppercase tracking-wide text-muted-foreground mb-3">Key Functions</p>
+                            <div className="flex flex-wrap gap-2">
+                              {layer.functions.map((fn) => (
+                                <span key={fn} className="text-xs border border-border px-3 py-1">
+                                  {fn}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div>
+                            <p className="text-xs uppercase tracking-wide text-muted-foreground mb-3">What Happens When...</p>
+                            <div className="space-y-3">
+                              <div className="border-l-2 border-border pl-4">
+                                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Over-cleansing</p>
+                                <p className="text-sm font-light">{layer.effects.overCleanse}</p>
+                              </div>
+                              <div className="border-l-2 border-border pl-4">
+                                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Under-moisturizing</p>
+                                <p className="text-sm font-light">{layer.effects.underMoisturize}</p>
+                              </div>
+                              <div className="border-l-2 border-border pl-4">
+                                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Barrier Disruption</p>
+                                <p className="text-sm font-light">{layer.effects.barrierDisrupt}</p>
+                              </div>
+                            </div>
                           </div>
                         </div>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-lg">
-                <AlertTriangle className="w-5 h-5 text-amber-500" />
-                Cause and Effect
-              </CardTitle>
-              <p className="text-sm text-muted-foreground">
-                See how common skincare mistakes affect each layer of your skin
-              </p>
-            </CardHeader>
-            <CardContent>
-              <Tabs defaultValue="overCleanse" className="w-full">
-                <TabsList className="w-full grid grid-cols-3 mb-6">
-                  {effectScenarios.map((scenario) => (
-                    <TabsTrigger
-                      key={scenario.id}
-                      value={scenario.id}
-                      className="text-xs sm:text-sm gap-1 sm:gap-2"
-                      data-testid={`tab-${scenario.id}`}
-                    >
-                      <scenario.icon className={`w-4 h-4 ${scenario.color}`} />
-                      <span className="hidden sm:inline">{scenario.label}</span>
-                      <span className="sm:hidden">{scenario.label.split("-")[0]}</span>
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-
-                {effectScenarios.map((scenario) => (
-                  <TabsContent key={scenario.id} value={scenario.id} className="space-y-4">
-                    <p className="text-sm text-muted-foreground mb-4">
-                      {scenario.description}
-                    </p>
-                    {skinLayerInfo.map((layer) => (
-                      <div
-                        key={layer.id}
-                        className="p-4 rounded-md bg-muted/30 border border-border/50"
-                      >
-                        <h4 className="font-medium text-sm mb-2">{layer.name}</h4>
-                        <p className="text-sm text-muted-foreground">
-                          {layer.effects[scenario.id as keyof typeof layer.effects]}
-                        </p>
-                      </div>
-                    ))}
-                  </TabsContent>
-                ))}
-              </Tabs>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-950/20 dark:to-teal-950/20 border-emerald-200 dark:border-emerald-800/30">
-            <CardContent className="pt-6">
-              <div className="flex items-start gap-4">
-                <div className="p-3 rounded-full bg-emerald-100 dark:bg-emerald-900/30">
-                  <Layers className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
-                <div>
-                  <h3 className="font-semibold text-foreground mb-2">Key Insight</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    <strong className="text-foreground">Skin is adaptive, not static.</strong>{" "}
-                    Your skin responds to everything—environment, stress, products, and time. 
-                    The goal isn't perfection, but understanding and supporting its natural processes.
-                  </p>
-                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-8 border-t border-border pt-16">
+            <p className="uppercase tracking-[0.15em] text-xs text-muted-foreground text-center">
+              Key Concepts
+            </p>
+
+            <div className="grid gap-6">
+              <div className="border border-border p-6 space-y-3">
+                <p className="uppercase tracking-wide text-sm">Skin Turnover</p>
+                <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                  Your skin completely renews itself every 28-40 days. New cells form at the bottom 
+                  of the epidermis and gradually move up, eventually shedding at the surface. This 
+                  is why skincare results take time—you are waiting for new, improved cells to reach the surface.
+                </p>
               </div>
-            </CardContent>
-          </Card>
 
-          <div className="flex justify-between pt-4">
+              <div className="border border-border p-6 space-y-3">
+                <p className="uppercase tracking-wide text-sm">The Acid Mantle</p>
+                <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                  A thin, slightly acidic film (pH 4.5-5.5) on your skin's surface made of sebum and sweat. 
+                  It protects against bacteria and maintains moisture. Harsh cleansers can disrupt this 
+                  protective layer, which is why gentle, pH-balanced products matter.
+                </p>
+              </div>
+
+              <div className="border border-border p-6 space-y-3">
+                <p className="uppercase tracking-wide text-sm">Transepidermal Water Loss (TEWL)</p>
+                <p className="text-sm text-muted-foreground font-light leading-relaxed">
+                  Water naturally evaporates from your skin throughout the day. When the barrier is 
+                  compromised, TEWL increases, leading to dehydration. Humectants attract water, 
+                  while occlusives seal it in—most effective routines use both.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex justify-between pt-8 border-t border-border">
             <Link href="/">
-              <Button variant="ghost" className="gap-2" data-testid="button-back">
+              <button className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2 uppercase tracking-[0.1em]" data-testid="button-back">
                 <ArrowLeft className="w-4 h-4" />
                 Home
-              </Button>
+              </button>
             </Link>
             <Link href="/barrier">
-              <Button className="gap-2" data-testid="button-next-barrier">
+              <Button className="btn-minimal rounded-none" data-testid="button-next-barrier">
                 The Skin Barrier
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
           </div>

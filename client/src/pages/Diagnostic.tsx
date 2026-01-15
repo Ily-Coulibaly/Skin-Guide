@@ -1,44 +1,18 @@
 import { useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
-import { 
-  ArrowLeft, 
-  ArrowRight, 
-  Check, 
-  Eye, 
-  CloudSun, 
-  Sparkles,
-  Droplets,
-  Shield,
-  Activity
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { diagnosticQuestions, calculateSkinType } from "@/lib/skinData";
-
-const categoryIcons = {
-  observable: Eye,
-  environmental: CloudSun,
-  routine: Sparkles,
-};
-
-const categoryLabels = {
-  observable: "Observable Signals",
-  environmental: "Environmental Context",
-  routine: "Routine & Concerns",
-};
 
 export default function Diagnostic() {
   const [currentStep, setCurrentStep] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [showResults, setShowResults] = useState(false);
-  const [, setLocation] = useLocation();
 
   const currentQuestion = diagnosticQuestions[currentStep];
   const progress = ((currentStep + 1) / diagnosticQuestions.length) * 100;
-  const CategoryIcon = categoryIcons[currentQuestion?.category || "observable"];
 
   const handleAnswer = (value: string) => {
     setAnswers((prev) => ({ ...prev, [currentQuestion.id]: value }));
@@ -61,161 +35,146 @@ export default function Diagnostic() {
   const results = calculateSkinType(answers);
 
   const skinTypeDescriptions: Record<string, string> = {
-    dry: "Your skin tends to feel tight and may show flakiness. It benefits from rich, nourishing products that reinforce the moisture barrier.",
-    oily: "Your skin produces more sebum than average, especially in the T-zone. Lightweight, non-comedogenic products work best.",
+    dry: "Your skin tends to feel tight and may show flakiness. Rich, nourishing products that reinforce the moisture barrier work best.",
+    oily: "Your skin produces more sebum than average, especially in the T-zone. Lightweight, non-comedogenic products are ideal.",
     combination: "You have multiple skin behaviors across different zones. This requires balancing hydration and oil control.",
     normal: "Your skin is well-balanced with minimal concerns. Focus on maintenance and prevention.",
     sensitive: "Your skin reacts easily to products and environmental changes. Gentle, barrier-supporting products are essential.",
   };
 
   const concernLabels: Record<string, string> = {
-    acne: "Breakouts & Acne",
-    aging: "Signs of Aging",
+    acne: "Breakouts",
+    aging: "Aging Signs",
     hyperpigmentation: "Uneven Tone",
     dehydration: "Dehydration",
     redness: "Redness",
-    texture: "Texture Concerns",
+    texture: "Texture",
     dullness: "Dullness",
     pigmentation: "Dark Spots",
-    hydration: "Moisture Needs",
+    hydration: "Moisture",
   };
 
   if (showResults) {
     return (
-      <div className="min-h-screen bg-background py-12">
-        <div className="max-w-2xl mx-auto px-6">
+      <div className="min-h-screen bg-background">
+        <div className="max-w-2xl mx-auto px-6 py-16">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="space-y-8"
+            className="space-y-16"
           >
-            <div className="text-center space-y-4">
-              <div className="inline-flex p-4 rounded-full bg-primary/10">
-                <Check className="w-8 h-8 text-primary" />
-              </div>
-              <h1 className="text-3xl font-serif font-bold text-foreground">
-                Your Skin Profile
+            <div className="text-center space-y-6">
+              <p className="uppercase tracking-[0.2em] text-xs text-muted-foreground">
+                Assessment Complete
+              </p>
+              <h1 className="text-3xl md:text-4xl font-light tracking-tight">
+                YOUR SKIN PROFILE
               </h1>
-              <p className="text-muted-foreground">
-                Based on your responses, here's what we understand about your skin.
+              <p className="text-muted-foreground font-light max-w-md mx-auto">
+                Based on your responses, here is what we understand about your skin.
               </p>
             </div>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <Droplets className="w-5 h-5 text-primary" />
+            <div className="space-y-12">
+              <div className="border-t border-border pt-8">
+                <p className="uppercase tracking-[0.15em] text-xs text-muted-foreground mb-4">
                   Skin Type Tendency
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <Badge variant="secondary" className="text-base px-4 py-2 capitalize">
-                    {results.skinType}
-                  </Badge>
-                </div>
-                <p className="text-muted-foreground leading-relaxed">
+                </p>
+                <p className="text-2xl font-light uppercase tracking-wide mb-4">
+                  {results.skinType}
+                </p>
+                <p className="text-muted-foreground font-light leading-relaxed">
                   {skinTypeDescriptions[results.skinType]}
                 </p>
-              </CardContent>
-            </Card>
+              </div>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <Shield className="w-5 h-5 text-primary" />
+              <div className="border-t border-border pt-8">
+                <p className="uppercase tracking-[0.15em] text-xs text-muted-foreground mb-4">
                   Barrier Health
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Current estimate</span>
-                    <span className="font-medium">{results.barrierHealth}%</span>
-                  </div>
-                  <Progress value={results.barrierHealth} className="h-2" />
+                </p>
+                <div className="flex items-center gap-6 mb-4">
+                  <span className="text-2xl font-light">{results.barrierHealth}%</span>
+                  <Progress value={results.barrierHealth} className="flex-1 h-1" />
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground font-light text-sm">
                   {results.barrierHealth >= 70
                     ? "Your barrier appears to be in good condition. Focus on maintenance."
                     : results.barrierHealth >= 40
                     ? "Your barrier may benefit from extra support. Consider gentle, nourishing products."
                     : "Your barrier seems compromised. Prioritize gentle care and barrier repair."}
                 </p>
-              </CardContent>
-            </Card>
+              </div>
 
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-3">
-                  <Activity className="w-5 h-5 text-primary" />
+              <div className="border-t border-border pt-8">
+                <p className="uppercase tracking-[0.15em] text-xs text-muted-foreground mb-4">
                   Sensitivity Level
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-muted-foreground">Reactivity</span>
-                    <span className="font-medium">{results.sensitivity}%</span>
-                  </div>
-                  <Progress value={results.sensitivity} className="h-2" />
+                </p>
+                <div className="flex items-center gap-6 mb-4">
+                  <span className="text-2xl font-light">{results.sensitivity}%</span>
+                  <Progress value={results.sensitivity} className="flex-1 h-1" />
                 </div>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-muted-foreground font-light text-sm">
                   {results.sensitivity <= 30
                     ? "Your skin appears tolerant to most products."
                     : results.sensitivity <= 60
                     ? "You have moderate sensitivity. Patch test new products."
                     : "High sensitivity detected. Introduce new products very slowly."}
                 </p>
-              </CardContent>
-            </Card>
+              </div>
 
-            {results.concerns.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
-                    <Sparkles className="w-5 h-5 text-primary" />
+              {results.concerns.length > 0 && (
+                <div className="border-t border-border pt-8">
+                  <p className="uppercase tracking-[0.15em] text-xs text-muted-foreground mb-4">
                     Key Concerns
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2">
+                  </p>
+                  <div className="flex flex-wrap gap-3">
                     {results.concerns.map((concern) => (
-                      <Badge key={concern} variant="outline">
+                      <span 
+                        key={concern} 
+                        className="text-sm font-light uppercase tracking-wide border border-border px-4 py-2"
+                      >
                         {concernLabels[concern] || concern}
-                      </Badge>
+                      </span>
                     ))}
                   </div>
-                </CardContent>
-              </Card>
-            )}
-
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <Link href="/routine" className="flex-1">
-                <Button className="w-full gap-2" data-testid="button-build-routine">
-                  Build Your Routine
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
-              <Link href="/barrier" className="flex-1">
-                <Button variant="outline" className="w-full gap-2" data-testid="button-learn-barrier">
-                  Learn About Skin Barrier
-                </Button>
-              </Link>
+                </div>
+              )}
             </div>
 
-            <Button
-              variant="ghost"
-              onClick={() => {
-                setShowResults(false);
-                setCurrentStep(0);
-                setAnswers({});
-              }}
-              className="w-full text-muted-foreground"
-              data-testid="button-retake"
-            >
-              Retake Diagnostic
-            </Button>
+            <div className="border-t border-border pt-12 space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <Link href="/routine">
+                  <Button 
+                    className="w-full btn-minimal rounded-none py-6" 
+                    data-testid="button-build-routine"
+                  >
+                    Build Your Routine
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
+                <Link href="/barrier">
+                  <Button 
+                    variant="outline" 
+                    className="w-full btn-minimal rounded-none py-6" 
+                    data-testid="button-learn-barrier"
+                  >
+                    Learn About Barrier
+                  </Button>
+                </Link>
+              </div>
+
+              <button
+                onClick={() => {
+                  setShowResults(false);
+                  setCurrentStep(0);
+                  setAnswers({});
+                }}
+                className="w-full text-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground transition-colors py-4"
+                data-testid="button-retake"
+              >
+                Retake Assessment
+              </button>
+            </div>
           </motion.div>
         </div>
       </div>
@@ -223,27 +182,23 @@ export default function Diagnostic() {
   }
 
   return (
-    <div className="min-h-screen bg-background py-12">
-      <div className="max-w-2xl mx-auto px-6">
-        <div className="mb-8">
+    <div className="min-h-screen bg-background">
+      <div className="max-w-2xl mx-auto px-6 py-16">
+        <div className="mb-12">
           <Link href="/">
-            <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground" data-testid="button-back-home">
+            <button className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2" data-testid="button-back-home">
               <ArrowLeft className="w-4 h-4" />
-              Back to Home
-            </Button>
+              <span className="uppercase tracking-[0.1em]">Back</span>
+            </button>
           </Link>
         </div>
 
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-sm text-muted-foreground">
+        <div className="space-y-12">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between text-xs text-muted-foreground uppercase tracking-[0.15em]">
               <span>Question {currentStep + 1} of {diagnosticQuestions.length}</span>
-              <div className="flex items-center gap-2">
-                <CategoryIcon className="w-4 h-4" />
-                <span>{categoryLabels[currentQuestion.category]}</span>
-              </div>
             </div>
-            <Progress value={progress} className="h-1" />
+            <Progress value={progress} className="h-[2px]" />
           </div>
 
           <AnimatePresence mode="wait">
@@ -253,77 +208,76 @@ export default function Diagnostic() {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.3 }}
+              className="space-y-10"
             >
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-xl font-semibold leading-relaxed">
-                    {currentQuestion.question}
-                  </CardTitle>
-                  {currentQuestion.description && (
-                    <p className="text-sm text-muted-foreground mt-2">
-                      {currentQuestion.description}
-                    </p>
-                  )}
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  {currentQuestion.options.map((option) => (
-                    <button
-                      key={option.value}
-                      onClick={() => handleAnswer(option.value)}
-                      className={`w-full text-left p-4 rounded-md border transition-all ${
-                        answers[currentQuestion.id] === option.value
-                          ? "border-primary bg-primary/5 ring-1 ring-primary"
-                          : "border-border hover:border-muted-foreground/30 hover:bg-muted/30"
-                      }`}
-                      data-testid={`option-${option.value}`}
-                    >
-                      <div className="flex items-start gap-3">
-                        <div
-                          className={`mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 ${
-                            answers[currentQuestion.id] === option.value
-                              ? "border-primary bg-primary"
-                              : "border-muted-foreground/30"
-                          }`}
-                        >
-                          {answers[currentQuestion.id] === option.value && (
-                            <Check className="w-3 h-3 text-primary-foreground" />
-                          )}
-                        </div>
-                        <div>
-                          <p className="font-medium text-foreground">{option.label}</p>
-                          {option.description && (
-                            <p className="text-sm text-muted-foreground mt-1">
-                              {option.description}
-                            </p>
-                          )}
-                        </div>
+              <div className="space-y-4">
+                <h2 className="text-xl md:text-2xl font-light leading-relaxed">
+                  {currentQuestion.question}
+                </h2>
+                {currentQuestion.description && (
+                  <p className="text-sm text-muted-foreground font-light">
+                    {currentQuestion.description}
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-3">
+                {currentQuestion.options.map((option) => (
+                  <button
+                    key={option.value}
+                    onClick={() => handleAnswer(option.value)}
+                    className={`w-full text-left p-5 border transition-all ${
+                      answers[currentQuestion.id] === option.value
+                        ? "border-foreground bg-foreground/5"
+                        : "border-border hover:border-foreground/30"
+                    }`}
+                    data-testid={`option-${option.value}`}
+                  >
+                    <div className="flex items-start gap-4">
+                      <div
+                        className={`mt-0.5 w-5 h-5 border flex items-center justify-center flex-shrink-0 ${
+                          answers[currentQuestion.id] === option.value
+                            ? "border-foreground bg-foreground"
+                            : "border-muted-foreground/30"
+                        }`}
+                      >
+                        {answers[currentQuestion.id] === option.value && (
+                          <Check className="w-3 h-3 text-background" />
+                        )}
                       </div>
-                    </button>
-                  ))}
-                </CardContent>
-              </Card>
+                      <div>
+                        <p className="font-light">{option.label}</p>
+                        {option.description && (
+                          <p className="text-sm text-muted-foreground font-light mt-1">
+                            {option.description}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </button>
+                ))}
+              </div>
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex justify-between pt-4">
-            <Button
-              variant="ghost"
+          <div className="flex justify-between pt-8 border-t border-border">
+            <button
               onClick={handleBack}
               disabled={currentStep === 0}
-              className="gap-2"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-2 disabled:opacity-30 disabled:cursor-not-allowed uppercase tracking-[0.1em]"
               data-testid="button-previous"
             >
               <ArrowLeft className="w-4 h-4" />
               Previous
-            </Button>
+            </button>
             <Button
               onClick={handleNext}
               disabled={!answers[currentQuestion.id]}
-              className="gap-2"
+              className="btn-minimal rounded-none px-8"
               data-testid="button-next"
             >
               {currentStep === diagnosticQuestions.length - 1 ? "See Results" : "Next"}
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
           </div>
         </div>

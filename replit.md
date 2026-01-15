@@ -22,7 +22,7 @@ Combines REFY's architectural minimalism with Rhode's warm approachability.
 - Educational focus over promotional pressure
 
 - **Color Palette**: Pure black (#000), white, warm cream (#F5F5F0)
-- **Typography**: Inter font family throughout
+- **Typography**: Helvetica Neue / Helvetica font family throughout
 - **Dark Mode**: Full support with matching contrast ratios
 
 ### Key CSS Classes

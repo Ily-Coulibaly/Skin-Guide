@@ -1,8 +1,10 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { skinProfileSchema } from "@shared/schema";
+import { skinProfileSchema, insertWaitlistSchema, waitlistSignups } from "@shared/schema";
 import { z } from "zod";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -138,6 +140,58 @@ export async function registerRoutes(
       });
     } catch (error) {
       res.status(500).json({ error: "Failed to analyze ingredients" });
+    }
+  });
+
+  app.post("/api/waitlist", async (req, res) => {
+    try {
+      const validatedData = insertWaitlistSchema.parse(req.body);
+      
+      const [existing] = await db
+        .select()
+        .from(waitlistSignups)
+        .where(eq(waitlistSignups.email, validatedData.email))
+        .limit(1);
+      
+      if (existing) {
+        return res.status(200).json({ message: "Already signed up", signup: existing });
+      }
+      
+      const [signup] = await db
+        .insert(waitlistSignups)
+        .values({
+          firstName: validatedData.firstName,
+          email: validatedData.email,
+          language: validatedData.language || "en",
+        })
+        .returning();
+      
+      res.status(201).json({ message: "Successfully signed up", signup });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: "Invalid signup data", details: error.errors });
+      }
+      console.error("Waitlist signup error:", error);
+      res.status(500).json({ error: "Failed to sign up" });
+    }
+  });
+
+  app.get("/api/waitlist/check", async (req, res) => {
+    try {
+      const { email } = req.query;
+      if (!email || typeof email !== "string") {
+        return res.status(400).json({ error: "Email is required" });
+      }
+      
+      const [signup] = await db
+        .select()
+        .from(waitlistSignups)
+        .where(eq(waitlistSignups.email, email))
+        .limit(1);
+      
+      res.json({ exists: !!signup, signup: signup || null });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to check signup" });
     }
   });
 

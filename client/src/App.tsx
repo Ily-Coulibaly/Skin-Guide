@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -14,6 +15,7 @@ import Routine from "@/pages/Routine";
 import Ingredients from "@/pages/Ingredients";
 import Literacy from "@/pages/Literacy";
 import Philosophy from "@/pages/Philosophy";
+import WaitlistGate from "@/components/WaitlistGate";
 
 function Router() {
   return (
@@ -32,16 +34,39 @@ function Router() {
 }
 
 function App() {
+  const [hasAccess, setHasAccess] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const completed = localStorage.getItem("kyn_waitlist_completed");
+    setHasAccess(completed === "true");
+  }, []);
+
+  const handleWaitlistSuccess = () => {
+    setHasAccess(true);
+  };
+
+  if (hasAccess === null) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-foreground border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <TooltipProvider>
-          <div className="min-h-screen bg-background">
-            <div className="fixed top-4 right-4 z-50">
-              <ThemeToggle />
+          {!hasAccess ? (
+            <WaitlistGate onSuccess={handleWaitlistSuccess} />
+          ) : (
+            <div className="min-h-screen bg-background">
+              <div className="fixed top-4 right-4 z-50">
+                <ThemeToggle />
+              </div>
+              <Router />
             </div>
-            <Router />
-          </div>
+          )}
           <Toaster />
         </TooltipProvider>
       </ThemeProvider>

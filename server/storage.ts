@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type SkinProfile, type Ingredient, type RoutineStep } from "@shared/schema";
+import { type User, type InsertUser, type SkinProfile, type Ingredient, type RoutineStep, type InsertWaitlist, type WaitlistSignup } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -13,6 +13,9 @@ export interface IStorage {
   getIngredients(): Promise<Ingredient[]>;
   getIngredientById(id: string): Promise<Ingredient | undefined>;
   searchIngredients(query: string): Promise<Ingredient[]>;
+  
+  createWaitlistSignup(data: InsertWaitlist): Promise<WaitlistSignup>;
+  getWaitlistByEmail(email: string): Promise<WaitlistSignup | undefined>;
 }
 
 const ingredientsData: Ingredient[] = [
@@ -159,11 +162,13 @@ export class MemStorage implements IStorage {
   private users: Map<string, User>;
   private skinProfiles: Map<string, SkinProfile>;
   private ingredients: Ingredient[];
+  private waitlistSignups: Map<string, WaitlistSignup>;
 
   constructor() {
     this.users = new Map();
     this.skinProfiles = new Map();
     this.ingredients = ingredientsData;
+    this.waitlistSignups = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -219,6 +224,23 @@ export class MemStorage implements IStorage {
         ing.function.toLowerCase().includes(lowerQuery) ||
         ing.concerns.some((c) => c.toLowerCase().includes(lowerQuery))
     );
+  }
+
+  async createWaitlistSignup(data: InsertWaitlist): Promise<WaitlistSignup> {
+    const id = randomUUID();
+    const signup: WaitlistSignup = {
+      id,
+      firstName: data.firstName,
+      email: data.email,
+      language: data.language || "en",
+      createdAt: new Date(),
+    };
+    this.waitlistSignups.set(data.email, signup);
+    return signup;
+  }
+
+  async getWaitlistByEmail(email: string): Promise<WaitlistSignup | undefined> {
+    return this.waitlistSignups.get(email);
   }
 }
 

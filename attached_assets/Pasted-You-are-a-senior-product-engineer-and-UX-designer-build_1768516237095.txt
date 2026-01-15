@@ -1,0 +1,82 @@
+You are a senior product engineer and UX designer building a premium digital product platform for a skincare brand. Your job is to build a web based digital guide that feels high end, minimal, and editorial, with excellent functionality and a REFY inspired aesthetic.
+
+Context and purpose
+This guide is a digital product offered instantly in exchange for joining the waitlist for KYN. After a user submits the waitlist form, they receive immediate access to the guide and an email confirmation. The guide must feel valuable enough that it could be sold as a standalone product, but it is used as the primary lead magnet for KYN.
+
+What KYN is
+KYN is a science backed, multifunctional skincare brand focused on long term skin health. The brand philosophy is understand the skin before treating it. KYN is rooted in West African botanicals and an upcycled cocoa by products initiative, and blends farm to wonder sourcing with laboratory validation. Tone is calm, intelligent, and premium. No fear marketing. No shaming. No quick fix language.
+
+Deliverable
+Build the digital guide experience as a standalone web product that can be accessed right after waitlist signup, and can also be revisited later through a unique access link. The product should work perfectly on mobile first, then desktop.
+
+I will provide screenshots of the REFY website as design references. Use them to match the aesthetic direction, including typography rhythm, spacing, and minimalist luxury feel. Do not copy assets. Use the screenshots only as inspiration for layout and polish.
+
+Core product requirements
+1. Waitlist gate and access
+- A waitlist form that captures first name, email, and language preference (English or French)
+- If language preference is not selected, infer from browser language and allow the user to switch in the guide header
+- After signup, route the user to a thank you screen and immediate access to the guide
+- Store the user profile and language in a simple database
+- Email automation hook: pass contact data to HubSpot with language property so the correct welcome email is sent (English or French)
+
+2. Guide structure and navigation
+- The guide is modular and divided into clear sections:
+  A. Skin basics: how skin works
+  B. Skin types: how to identify yours
+  C. Skin concerns: common concerns and what drives them
+  D. The skin barrier: what it is and how to protect it
+  E. Routines: face day, face night, body daily, body targeted
+  F. Ingredient intelligence: how to read an ingredient list, what to look for, what to avoid
+  G. Product literacy: how to evaluate a product beyond marketing
+  H. Final word: calm, empowering brand close
+- Navigation must be frictionless: a left drawer or bottom navigation on mobile with progress indicator
+- Add search so users can find topics or ingredients quickly
+- Add saved bookmarks: users can save sections and return later
+
+3. Ingredient Intelligence Engine
+- Provide an input box where users can paste an ingredient list
+- The system should parse the list, normalize ingredient names, and return a breakdown:
+  - Ingredient function categories (humectant, emollient, occlusive, exfoliant, antioxidant, surfactant, preservative, fragrance, etc.)
+  - Potential irritants or sensitizers highlighted with a gentle tone
+  - Barrier friendliness indicator with a short explanation
+  - Duplicates or redundancies
+- Include a disclaimer: educational only, not medical advice
+
+4. Personalization light
+- Offer optional quick selectors inside the guide:
+  - Skin type
+  - Primary concern
+  - Sensitivity level
+- Based on selections, show recommended pathways:
+  - Recovery pathway for sensitized barrier
+  - Maintenance pathway for stable skin
+  - Targeted pathway for specific concerns
+- No diagnosis, no medical claims
+
+5. Aesthetic and brand rules
+- REFY inspired: minimal luxury, strong spacing, clean typography, calm rhythm, high contrast, few elements on screen
+- Avoid clutter, avoid bright playful UI, avoid childish visuals
+- Use subtle micro interactions and transitions
+- Include KYN brand voice: intelligent, calm, precise
+- Use icons, not emojis
+
+6. Technical and implementation constraints
+- Build in Replit as a full stack web app
+- Recommend a stack and explain why
+- Include a data model for users, language, progress, bookmarks, and ingredient lookups
+- Ensure performance is strong and mobile is optimized
+- Make the guide content editable later by the admin without code changes (suggest a simple CMS approach or content files)
+
+Inputs I will provide
+- REFY website screenshots for design inspiration
+- The final written content for the guide in English and French
+- KYN brand elements (logo, colors if needed)
+
+Output format you must produce
+- A short system overview
+- A screen by screen UX outline
+- The database schema
+- The key API endpoints
+- A step by step build plan
+- Any reusable components to create first
+- Notes on how to keep the design consistent with the screenshots I provide

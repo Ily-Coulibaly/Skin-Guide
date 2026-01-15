@@ -1,0 +1,115 @@
+Role
+You are a multidisciplinary team composed of a dermatologist, a cosmetic chemist, a science communicator, a UX designer, and a brand editor.
+Objective
+Design the most innovative digital skincare guide ever created. The guide must help people truly understand their skin, their skin concerns, and how to care for it intelligently over time. This is not a product catalog. It is an education-first, science-backed, human-centered guide.
+Audience
+Smart, curious consumers who are tired of trends, quick fixes, and confusing skincare advice. They want clarity, autonomy, and long-term skin health.
+Core content to include
+How skin works (clear, visual, intuitive explanations)
+Skin types and how to identify them correctly
+Common skin concerns and what actually causes them
+The skin barrier: what it is, why it matters, how to protect it
+Building effective skincare routines:
+Face: morning and night
+Body: daily care and targeted treatments
+Ingredient intelligence:
+How to read an ingredient list
+What ingredients do
+Ingredients to look for by skin type and concern
+Ingredients to be cautious with or avoid
+How to evaluate a product beyond marketing claims
+A final word that reframes skincare as a long-term relationship, not a problem to fix
+Innovation constraint
+Do not design a static PDF or a basic blog guide.
+Use the most advanced, intelligent, and human way of educating that could realistically exist today.
+Tone
+Clear, calm, intelligent, empowering.
+No fear-mongering. No shaming. No miracle claims.
+Assume the reader is capable of understanding science when it is explained well.
+Output
+Produce:
+The structure of the guide
+The interactive logic
+The user journey
+A short sample of what the experience feels like
+THE FINAL PRODUCT (ARTIFACT)
+Name of the guide
+The Skin Intelligence System
+A living guide to understanding, respecting, and caring for your skin.
+What makes it innovative (core concept)
+This is not a guide you read.
+It is a guide that responds to you.
+The Skin Intelligence System is a modular, adaptive digital experience that changes based on:
+Your skin type
+Your environment
+Your concerns
+Your current routine
+Your tolerance level
+No two users see the same path.
+Structure of the experience
+1. The Skin Diagnostic (education first, not medical)
+Instead of a quiz that labels you, the guide starts with:
+Observable signals (tightness, oil distribution, reaction patterns)
+Environmental context (climate, lifestyle)
+Routine habits (frequency, product types)
+The output is not a label.
+It is a skin profile with ranges and tendencies.
+2. How Skin Actually Works (interactive layer)
+Animated skin layers
+Tap to reveal what happens when you over cleanse, under moisturize, or disrupt the barrier
+Cause and effect learning (not rules)
+Key concept taught early:
+Skin is adaptive, not static.
+3. The Skin Barrier Module (core pillar)
+Explains:
+What the barrier is
+How it gets damaged
+Why most routines fail here
+How to rebuild and maintain it
+Includes:
+“Barrier stress test” checklist
+Recovery vs maintenance modes
+4. Routine Builder (face and body)
+Instead of steps, the guide teaches functions:
+Cleanse without stripping
+Hydrate vs moisturize
+Protect vs treat
+Morning and night routines adapt based on:
+Skin state (stable, sensitized, recovering)
+Climate
+Activity level
+Body care is treated with the same intelligence as face care.
+5. Ingredient Intelligence Engine
+This is the most powerful section.
+You can:
+Tap any ingredient and see:
+What it does
+Who it is best for
+When it becomes problematic
+Upload or paste an ingredient list and get:
+Functional breakdown
+Redundancies
+Irritation risks
+Barrier friendliness score
+No “good” or “bad” ingredients.
+Only contextual usefulness.
+6. Product Literacy
+Teaches users how to:
+Read beyond marketing claims
+Understand concentration, order, and formulation logic
+Identify when a product is unnecessary
+Goal: make the user independent.
+7. Final Word (philosophy layer)
+The guide ends with a reframing:
+Your skin is not a problem to fix.
+It is an ecosystem to support.
+Consistency beats intensity.
+Understanding beats accumulation.
+Skincare becomes quieter. Smarter. Intentional.
+Why this is the most innovative approach
+It adapts instead of prescribing
+It teaches thinking, not rules
+It reduces dependency on products
+It respects the user’s intelligence
+It treats body and face with equal rigor
+It centers the skin barrier as the foundation
